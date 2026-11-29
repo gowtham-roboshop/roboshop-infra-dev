@@ -7,9 +7,9 @@ variable "environment" {
 }
 
 variable "zone_id" {
-    default = "Z01595761DU8O4AX48D6A"
+    default = "Z01415012KCHAC45K3KMD"
 }
 
 variable "domain_name" {
-    default = "daws92s.store"
+    default = "grobo.online"
 }
