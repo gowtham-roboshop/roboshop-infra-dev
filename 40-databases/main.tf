@@ -9,8 +9,8 @@ resource "aws_instance" "mongodb" {
 
 resource "terraform_data" "bootstrap" {
     triggers_replace = [
-    aws_instance.mongodb.id,
-    filesha256("${path.module}/bootstrap.sh")
+    aws_instance.mongodb.id
+   
 ]
 
 
@@ -50,8 +50,8 @@ resource "aws_instance" "redis" {
 
 resource "terraform_data" "redis" {
     triggers_replace = [
-        aws_instance.redis.id,
-        filesha256("${path.module}/bootstrap.sh")
+        aws_instance.redis.id
+        
     ]
     
     connection {
