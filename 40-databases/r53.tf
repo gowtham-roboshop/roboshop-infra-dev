@@ -6,7 +6,7 @@ resource "aws_route53_record" "mongodb" {
     allow_overwrite = true
 }
 
-resource "aws_route_53" "redis" {
+resource "aws_route53_record" "redis" {
     zone_id = var.zone_id 
     name = "redis-${var.environment}.${var.domain_name}"
     type = "A"
