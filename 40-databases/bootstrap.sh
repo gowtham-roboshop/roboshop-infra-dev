@@ -3,6 +3,8 @@
 component=$1
 environment=$2
 dnf install ansible -y
+dnf install python3-pip -y
+python3 -m pip install boto3 botocore
 cd /home/ec2-user
 git clone https://github.com/gowtham-roboshop/roboshop-ansible-v3.git
 cd roboshop-ansible-v3
