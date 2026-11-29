@@ -1,22 +1,18 @@
 {
-	"Version": "2012-10-17",
-	"Statement": [
-		{
-			"Sid": "VisualEditor0",
-			"Effect": "Allow",
-			"Action": [
-                "ssm:GetParameters",
-                "ssm:GetParameter",
-
-            ],
-            
-			"Resource": "arn:aws:ssm:us-east-1:975254526049:parameter/roboshop/dev/mysql_root_password"
-		},
-		{
-			"Sid": "VisualEditor1",
-			"Effect": "Allow",
-			"Action": "ssm:DescribeParameters",
-			"Resource": "*"
-		}
-	]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter",
+        "ssm:GetParameters"
+      ],
+      "Resource": "arn:aws:ssm:us-east-1:${account_id}:parameter/${project}/${environment}/mysql_root_password"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "ssm:DescribeParameters",
+      "Resource": "*"
+    }
+  ]
 }
