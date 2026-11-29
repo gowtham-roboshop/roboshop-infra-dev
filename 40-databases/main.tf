@@ -9,8 +9,9 @@ resource "aws_instance" "mongodb" {
 
 resource "terraform_data" "bootstrap" {
     triggers_replace = [
-        aws_instance.mongodb.id
-    ]
+    aws_instance.mongodb.id,
+    filesha256("${path.module}/bootstrap.sh")
+]
 
 
     connection {
@@ -49,7 +50,8 @@ resource "aws_instance" "redis" {
 
 resource "terraform_data" "redis" {
     triggers_replace = [
-        aws_instance.redis.id
+        aws_instance.redis.id,
+        filesha256("${path.module}/bootstrap.sh")
     ]
     
     connection {
@@ -92,7 +94,8 @@ resource "aws_instance" "mysql" {
 
 resource "terraform_data" "mysql" {
   triggers_replace = [
-    aws_instance.mysql.id
+    aws_instance.mysql.id,
+    filesha256("${path.module}/bootstrap.sh")
   ]
 
   connection {
@@ -132,7 +135,8 @@ resource "aws_instance" "rabbitmq" {
 
 resource "terraform_data" "rabbitmq" {
   triggers_replace = [
-    aws_instance.rabbitmq.id
+    aws_instance.rabbitmq.id,
+    filesha256("${path.module}/bootstrap.sh")
   ]
 
   connection {
